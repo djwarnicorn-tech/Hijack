@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ransomware Simulation</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0d0d0d; /* Dark background */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        /* Ransom message styling */
+        .message-container {
+            text-align: center;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        h1 {
+            font-size: 4em;
+            color: #ff0000;
+            text-shadow: 0 0 30px rgba(255, 0, 0, 0.9), 0 0 60px rgba(255, 0, 0, 0.9);
+            animation: textGlow 1s infinite alternate;
+        }
+
+        p {
+            font-size: 1.5em;
+            color: #ffdd00;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(255, 221, 0, 0.8), 0 0 30px rgba(255, 221, 0, 0.6);
+            animation: fadeIn 3s ease-in-out;
+        }
+
+        .payment-message {
+            font-size: 2em;
+            color: #ffff00;
+            animation: zoomIn 1s ease-out;
+            letter-spacing: 3px;
+            margin-top: 20px;
+        }
+
+        .footer {
+            font-size: 1.2em;
+            color: #aaaaaa;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            margin-top: 30px;
+        }
+
+        /* Fullscreen and animation effects */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes textGlow {
+            0% {
+                text-shadow: 0 0 30px rgba(255, 0, 0, 0.9), 0 0 60px rgba(255, 0, 0, 0.9);
+            }
+            100% {
+                text-shadow: 0 0 50px rgba(255, 0, 0, 1), 0 0 100px rgba(255, 0, 0, 1);
+            }
+        }
+
+        @keyframes zoomIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Glitch effect for added drama */
+        .glitch {
+            color: #ff0000;
+            font-weight: bold;
+            position: relative;
+            display: inline-block;
+            animation: glitch 1s linear infinite;
+        }
+
+        @keyframes glitch {
+            0% {
+                transform: translate(0, 0);
+                text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.2), -1px -1px 2px rgba(255, 0, 0, 0.8);
+            }
+            20% {
+                transform: translate(-2px, -2px);
+                text-shadow: 1px 1px 5px rgba(255, 0, 0, 0.8), -1px -1px 5px rgba(255, 255, 255, 0.2);
+            }
+            40% {
+                transform: translate(3px, 3px);
+                text-shadow: 1px 1px 5px rgba(255, 0, 0, 0.9), -1px -1px 5px rgba(255, 255, 255, 0.5);
+            }
+            60% {
+                transform: translate(-4px, -4px);
+                text-shadow: 1px 1px 5px rgba(255, 255, 255, 0.5), -1px -1px 5px rgba(255, 0, 0, 1);
+            }
+            80% {
+                transform: translate(2px, 2px);
+                text-shadow: 1px 1px 5px rgba(255, 0, 0, 1), -1px -1px 5px rgba(255, 255, 255, 0.5);
+            }
+            100% {
+                transform: translate(0, 0);
+                text-shadow: 1px 1px 5px rgba(255, 0, 0, 0.9), -1px -1px 5px rgba(255, 255, 255, 0.5);
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="message-container">
+        <h1 class="glitch">UH OH! YOUR FILES ARE ENCRYPTED!</h1>
+        <p class="message">Your personal data has been locked! We have encrypted your files!</p>
+        <p class="payment-message">Send $200 to <span style="color: #00FF00;">$JustHackrr</span> via CashApp to regain access!</p>
+        <p class="footer">Failure to comply will result in permanent data loss!</p>
+    </div>
+
+    <script>
+        // Force fullscreen when the page loads
+        function enterFullscreen() {
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen();
+            } else if (document.documentElement.mozRequestFullScreen) { // Firefox
+                document.documentElement.mozRequestFullScreen();
+            } else if (document.documentElement.webkitRequestFullscreen) { // Chrome, Safari
+                document.documentElement.webkitRequestFullscreen();
+            } else if (document.documentElement.msRequestFullscreen) { // IE/Edge
+                document.documentElement.msRequestFullscreen();
+            }
+        }
+
+        // Call the fullscreen function
+        window.onload = function() {
+            enterFullscreen();
+        };
+    </script>
+
+</body>
+</html>
